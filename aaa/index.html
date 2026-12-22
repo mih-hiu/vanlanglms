@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Van Lang University - Cổng thông tin sinh viên</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <img 
+        src="https://online.vlu.edu.vn/Content/logo/banner-yersin.jpg"
+        alt="Van Lang University"
+        class="banner-vlu"
+    >
+</header>
+
+  <nav class="top-nav">
+    <a href="#" class="active">Trang chủ</a>
+    <a href="#" id="tuitionLink">Thanh toán học phí</a>
+    <div class="account">
+      <span>2673201041568 | Phạm Thị Kim Huệ</span>
+      <button id="accountButton" aria-expanded="false">▾</button>
+      <div class="account-menu" id="accountMenu">
+        <a href="#" data-message="Thông tin tài khoản sinh viên">Tài khoản</a>
+        <a href="#" data-message="Bạn đã chọn đăng xuất (bản mô phỏng)">Đăng xuất</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-layout">
+    <aside class="sidebar">
+      <div class="side-title">▦ Chức năng</div>
+      <section class="menu-group">
+        <button class="menu-heading">› Trang cá nhân</button>
+        <div class="submenu">
+          <a href="#" data-message="Thông tin cá nhân">Thông tin cá nhân</a>
+          <a href="#" data-message="Bạn hiện không có thông báo mới">Thông báo <b class="red">(0)</b></a>
+        </div>
+      </section>
+
+      <section class="menu-group">
+        <button class="menu-heading">› Tra cứu thông tin</button>
+        <div class="submenu">
+          <a href="#" data-message="Chương trình đào tạo">Chương trình đào tạo</a>
+          <a href="#" data-message="Lịch học">Lịch học</a>
+          <a href="#" data-message="Lịch thi">Lịch thi</a>
+          <a href="#" data-message="Quyết định sinh viên">Quyết định sinh viên</a>
+          <a href="#" data-message="Kết quả rèn luyện">Kết quả rèn luyện</a>
+          <a href="#" data-message="Kết quả học tập">Kết quả học tập</a>
+          <a href="#" data-message="Tài chính sinh viên">Tài chính sinh viên</a>
+          <a href="#" data-message="Xem chi tiết hóa đơn">Xem chi tiết hóa đơn</a>
+          <a href="#" data-message="Tổng hợp học phí">Tổng hợp học phí</a>
+          <a href="#" data-message="Xem học kỳ tức xá">Xem học kỳ túc xá</a>
+          <a href="#" data-message="Học bổng, miễn giảm và trợ cấp">Học bổng, miễn giảm và trợ cấp</a>
+          <a href="#" data-message="Xem kết quả đăng ký kế hoạch">Xem kết quả đăng ký kế hoạch</a>
+          <a href="#" data-message="Xem kết quả đăng ký học phần">Xem kết quả đăng ký học phần</a>
+          <a href="#" data-message="Hồ sơ sinh viên">Hồ sơ sinh viên</a>
+        </div>
+      </section>
+
+      <section class="menu-group">
+        <button class="menu-heading">› Chức năng trực tuyến</button>
+        <div class="submenu">
+          <a href="#" data-message="Đăng ký học phần">Đăng ký học phần</a>
+          <a href="#" data-message="Đăng ký kế hoạch học tập theo năm học">Đăng ký kế hoạch học tập theo năm học</a>
+          <a href="#" data-message="Đăng ký thi lần 2">Đăng ký thi lần 2</a>
+          <a href="#" data-message="Đánh giá điểm rèn luyện">Đánh giá điểm rèn luyện</a>
+          <a href="#" data-message="Xin giấy xác nhận">Xin giấy xác nhận</a>
+          <a href="#" data-message="Thanh toán học phí">Thanh toán học phí</a>
+          <a href="#" data-message="In giấy khen">In giấy khen</a>
+        </div>
+      </section>
+    </aside>
+
+    <main class="content">
+      <div class="section-title">Thời khóa biểu</div>
+      <div class="filters">
+        <label>Năm học:
+          <select id="schoolYear">
+            <option>2026-2027</option><option>2025-2026</option><option>2024-2025</option>
+          </select>
+        </label>
+        <label>Học kỳ:
+          <select id="semester">
+            <option>Học kỳ 2</option><option>Học kỳ 1</option><option>Học kỳ hè</option>
+          </select>
+        </label>
+        <label>Tuần:
+          <select id="week"></select>
+        </label>
+      </div>
+
+      <div class="view-tabs">
+        <button class="selected" id="weekView">▤ TKB Tuần</button>
+        <button id="detailView">● TKB Thứ - Tiết</button>
+      </div>
+      <div class="week-caption" id="weekCaption">Tuần 20: từ ngày 18/01/2027 đến ngày 24/01/2027</div>
+
+      <div class="timetable-wrap">
+        <table class="timetable" id="timetable">
+          <thead>
+            <tr>
+              <th class="period">Tiết</th>
+              <th>Thứ 2</th><th>Thứ 3</th><th>Thứ 4</th><th>Thứ 5</th><th>Thứ 6</th><th>Thứ 7</th><th>Chủ nhật</th>
+              <th class="period">Tiết</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">Nhấn vào một môn học để xem thông tin chi tiết.</p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <h3 id="modalTitle">Thông tin môn học</h3>
+      <div id="modalContent"></div>
+      <button class="primary-button" id="modalOk">Đóng</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
